@@ -41,14 +41,14 @@ def run_benchmark(model_name : str, prompt_cutoff = 500, temperature = 1.0, prom
                     top_p=top_p)
 
 if __name__ == "__main__":
-    run_benchmark(model_name="omni-2.01",
+    run_benchmark(model_name="graphite-1.0",
                   level_length=5000,
                   prompt_cutoff=750,
-                  temperature=1.20,
+                  temperature=1,
                   boost_portals=False,
                   dynamic_temperature=True,
                   avoid_problematic_tokens=True,
-                  top_p=.9)
+                  top_p=.85)
     """run_benchmark(model_name="setback@epoch=1",
                       prompt_cutoff=500,
                       temperature=2)"""
