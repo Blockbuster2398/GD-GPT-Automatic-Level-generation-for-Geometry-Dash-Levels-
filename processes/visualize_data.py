@@ -45,7 +45,7 @@ def visualize_levels(level_folder_path, resolution = 500, normalize_length=True)
         disturbance_min = (np.average(variety) - min(variety)).item()
         disturbance_max = (max(variety)) - np.average(variety).item()
         level_to_attributes.append((level_path.name, mean_variety, disturbance_min, disturbance_max))
-        ax.plot(x_values, variety, label=str(level_path))
+        ax.plot(x_values, variety, label=str(level_path), alpha=.5)
 
     print(f"Means too low?") # Cut custom levels?
     print(sorted(level_to_attributes, key=lambda a: a[1])[:30])
@@ -61,7 +61,17 @@ def visualize_levels(level_folder_path, resolution = 500, normalize_length=True)
     print(sorted(level_to_attributes, key=lambda a: a[2], reverse=True)[:30])
     print(f"Disturbance Max too High?") # Not that bad, get rid of values above 30?
     print(sorted(level_to_attributes, key=lambda a: a[3], reverse=True)[:30])
+
+    high_means_to_remove = sorted(sorted(level_to_attributes, key=lambda a: a[1])[:100])
+    min_disturbance_to_remove  = sorted(level_to_attributes, key=lambda a: a[2], reverse=True)[:50]
+    max_disturbance_to_remove = sorted(level_to_attributes, key=lambda a: a[3], reverse=True)[:50]
     
+    
+    to_remove = high_means_to_remove + min_disturbance_to_remove + max_disturbance_to_remove
+    for level in to_remove:
+        print(level[0])
+        path_to_remove = Path("training_data/GMD_levels_simple/" + level[0])
+        path_to_remove.unlink(missing_ok=True)
     plt.show()
 
 # visualize_level(Path("training_data/main_levels/Back on Track.gmd"))
