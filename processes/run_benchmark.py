@@ -19,7 +19,7 @@ def run_benchmark(model_name : str, prompt_cutoff = 500, temperature = 1.0, prom
     if not prompt_path.is_absolute():
         prompt_path = PROJECT_ROOT / prompt_path
     # Make empty level
-    generate_level(model=model_name,prompt = "start", level_length=level_length, seq_length=500, temperature=temperature, level_name="default", boost_portals=boost_portals, dynamic_temperature=dynamic_temperature)
+    # generate_level(model=model_name,prompt = "start", level_length=level_length, seq_length=500, temperature=temperature, level_name="default", boost_portals=boost_portals, dynamic_temperature=dynamic_temperature)
     for file in os.listdir(prompt_source):
         print(f"Generating a level from: {PROJECT_ROOT / prompt_path / file}")
         level_object = Level.GMD_Level(PROJECT_ROOT / prompt_path / file)
@@ -41,14 +41,14 @@ def run_benchmark(model_name : str, prompt_cutoff = 500, temperature = 1.0, prom
                     top_p=top_p)
 
 if __name__ == "__main__":
-    run_benchmark(model_name="graphite-1.0",
+    run_benchmark(model_name="neon-1.02",
                   level_length=5000,
                   prompt_cutoff=750,
                   temperature=1,
                   boost_portals=False,
                   dynamic_temperature=True,
                   avoid_problematic_tokens=True,
-                  top_p=.85)
+                  top_p=.98)
     """run_benchmark(model_name="setback@epoch=1",
                       prompt_cutoff=500,
                       temperature=2)"""

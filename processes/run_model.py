@@ -137,11 +137,11 @@ def generate_level(model : str, prompt : str, level_length : int, seq_length, te
                 # Audit token diversity
                 last_n_tokens = set(src_tokens[-100:])
                 if dynamic_temperature:
-                    if len(last_n_tokens) <= 10:
+                    if len(last_n_tokens) <= 15:
                         temp *= 1.001  # Increase temperature to encourage diversity
-                    elif len(last_n_tokens) > 15:
+                    elif len(last_n_tokens) > 25:
                         temp = (temp + original_temp)/2  # Decrease temperature to encourage convergence
-                print(f"\r{i}/{max_len} tokens generated: {i / max_len * 100:.2f}% Complete! 100 token diversity: {len(last_n_tokens)} unique tokens with temperature: {temp:.4f}", end='', flush=True)
+                print(f"\r{i}/{max_len} tokens generated: {i / max_len * 100:.2f}% Complete! 100 token diversity: {len(last_n_tokens)} unique tokens with temperature: {temp:.4f}, {next_token_readable}" + " " * 20, end='', flush=True)
 
         result = tgt[0].tolist()
 
