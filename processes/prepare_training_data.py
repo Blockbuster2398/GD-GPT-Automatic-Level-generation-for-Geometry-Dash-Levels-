@@ -14,7 +14,7 @@ training_tokens = []
 validation_tokens = []
 levels_data = []
 token_frequencies = dict()
-dataset_dir = PROJECT_ROOT / "training_data" / "GMD_levels_simple"
+dataset_dir = PROJECT_ROOT / "training_data" / "GMD_levels_testing"
 level_num = 0
 for file_path in dataset_dir.iterdir():
     
