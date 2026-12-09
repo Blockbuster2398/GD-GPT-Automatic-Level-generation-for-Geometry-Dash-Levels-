@@ -161,13 +161,14 @@ def generate_level(model : str, prompt : str, level_length : int, seq_length, te
     input_text = prompt
 
     src_tokens = encode(input_text, vocab)
-    #print(src_tokens)
+    # print(src_tokens)
+    src_tokens = src_tokens[:5]
     output_tokens = generate(transformer, src_tokens, boost_portals=boost_portals, dynamic_temperature=dynamic_temperature)
     output_text = decode(output_tokens, vocab)
 
-
-
-
+    # Converts BPE tokens back to the original format
+    # output_text = ";".join(output_text.split("|"))
+    
     objects = GMD_Level.decode_tokens("x_increment-50;" + input_text + ";" + output_text)
     output_folder = PROJECT_ROOT / "generated_levels" / model_name
     if not output_folder.exists(): output_folder.mkdir(parents=True, exist_ok=True)

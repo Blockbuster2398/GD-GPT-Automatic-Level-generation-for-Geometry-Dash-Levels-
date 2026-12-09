@@ -9,37 +9,28 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 def get_pair_frequencies(vocab):
     pairs = Counter()
 
-    for tokens in vocab.values():
-        for i in range(len(tokens) - 1):
-            pair = (tokens[i], tokens[i + 1])
-            pairs[pair] += 1
+    for i in range(len(vocab) - 1):
+        pair = (vocab[i], vocab[i + 1])
+        pairs[pair] += 1
 
     return pairs
 
 def merge_pair(vocab, pair):
-    new_vocab = {}
+    new_vocab = []
+    i = 0
 
-    for word, tokens in vocab.items():
-        new_tokens = []
-        i = 0
-
-        while i < len(tokens):
-            if i < len(tokens) - 1 and (tokens[i], tokens[i + 1]) == pair:
-                new_tokens.append(tokens[i] + tokens[i + 1])
-                i += 2
-            else:
-                new_tokens.append(tokens[i])
-                i += 1
-
-        new_vocab[word] = new_tokens
+    while i < len(vocab):
+        if i < len(vocab) - 1 and (vocab[i], vocab[i + 1]) == pair:
+            new_vocab.append(vocab[i] + "|" + vocab[i + 1])
+            i += 2
+        else:
+            new_vocab.append(vocab[i])
+            i += 1
 
     return new_vocab
 
 def learn_bpe(corpus, num_merges=3):
-    vocab = {
-        word: list(word)
-        for word in corpus.split()
-    }
+    vocab = list(corpus)
 
     merges = []
 
@@ -55,21 +46,20 @@ def learn_bpe(corpus, num_merges=3):
         ) # type: ignore
 
         merges.append(most_frequent)
-        print(f"Merging the following into one token: {most_frequent}")
+        print(f"Merging the following into one token: {most_frequent}. It appears {pair_frequencies[most_frequent]} times.")
         vocab = merge_pair(vocab, most_frequent)
 
-    return merges
+    return (vocab, merges)
 
-def apply_bpe(word, merges):
-    tokens = list(word)
-
+def apply_bpe(tokens, merges):
+    tokens = list(tokens)
     for pair in merges:
         new_tokens = []
         i = 0
 
         while i < len(tokens):
             if i < len(tokens) - 1 and (tokens[i], tokens[i + 1]) == pair:
-                new_tokens.append(tokens[i] + tokens[i + 1])
+                new_tokens.append(tokens[i] + "|" + tokens[i + 1])
                 i += 2
             else:
                 new_tokens.append(tokens[i])
@@ -80,21 +70,38 @@ def apply_bpe(word, merges):
     return tokens
 
 if __name__ == "__main__":
-    dataset_title = "testing_dataset"
     # dataset_title = "compiled_dataset@2026-11-23"
+    dataset_title = input("Enter the dataset title: ")
+    #dataset_title = "testing_dataset"
     data_prefix = PROJECT_ROOT / "training_data" / dataset_title
+    total_merges = int(input("Enter the total number of merges: "))
 
     if str(PROJECT_ROOT) not in sys.path:
         sys.path.insert(0, str(PROJECT_ROOT))
 
-    train = open(data_prefix / "train.txt", 'r')
-    test = open(data_prefix / "train.txt", 'r')
+    train = open(data_prefix / "train.txt", 'r').read()
+    test = open(data_prefix / "train.txt", 'r').read()
 
-    object_string = (train.read() + test.read()).split(';')
+    object_strings = (train + test).split(';')
 
-    print(len(object_string))
-    condensed = "".join([s[0] for s in object_string])
-    print(condensed)
+    print(len(object_strings))
+    #print(condensed)
 
-    bpe_merges = learn_bpe(condensed, 50)
-    print(bpe_merges)
+    vocab, merges = learn_bpe(object_strings, total_merges)
+
+    final_tokens = apply_bpe(object_strings, merges)
+    average_token_length = sum([sum([1 for char in token if char == '|']) for token in set(vocab)]) / len(set(vocab))
+    highest_token_length = max([sum([1 for char in token if char == '|']) for token in set(vocab)])
+    #print(f"Final tokens: {final_tokens}")
+    print(f"Initial token count: {len(object_strings)}")
+    print(f"Final token count: {len(final_tokens)}")
+    print(f"Number of merges: {len(merges)}")
+    print(f"Vocabulary size: {len(set(vocab))}")
+    print(f"Average token length = {average_token_length}")
+    print(f"Highest token length = {highest_token_length}")
+
+    with open(data_prefix / f"train_bpe_{total_merges}.txt", 'w') as f:
+        f.write(";".join(apply_bpe(train.split(';'), merges)))
+    with open(data_prefix / f"validation_bpe_{total_merges}.txt", 'w') as f:
+        f.write(";".join(apply_bpe(test.split(';'), merges)))
+    print("BPE encoding complete.")

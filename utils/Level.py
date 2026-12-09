@@ -1,6 +1,7 @@
 import base64
 import gzip
 import random
+import re
 import zlib
 import math
 from operator import attrgetter
@@ -194,7 +195,7 @@ class GMD_Level:
         current_x_distance = 0
 
         # Setup gamemode tracking
-        tracking_interval = 5
+        tracking_interval = 1
         tracking_counter = 0
         game_mode = "cube_mode"
         size = "normal_size_state"
@@ -221,7 +222,7 @@ class GMD_Level:
                         tokens.append(gravity)
                         tokens.append(speed)
                         tokens.append(size)
-                        # tokens.append(dual)
+                        tokens.append(dual)
                         tracking_counter = 0
                     tokens += get_y_increment(i.details["y_position"])
                     tracking_counter += 1
@@ -339,7 +340,8 @@ class GMD_Level:
     @staticmethod
     def decode_tokens(tokens : str):
         map = ObjectMap()
-        token_array = tokens.split(";")
+        # token_array = tokens.split(";")
+        token_array = re.split(r'[;|]+', tokens)
         current_x = 0
         current_y = 0
         object_array = []

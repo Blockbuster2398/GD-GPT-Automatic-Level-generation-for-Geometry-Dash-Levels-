@@ -31,7 +31,7 @@ def run_benchmark(model_name : str, prompt_cutoff = 500, temperature = 1.0, prom
         generate_level(model=model_name,
                     prompt = token_string,
                     level_length=level_length,
-                    seq_length=750,
+                    seq_length=500,
                     temperature=temperature,
                     level_name=file,
                     boost_portals=boost_portals,
@@ -41,14 +41,14 @@ def run_benchmark(model_name : str, prompt_cutoff = 500, temperature = 1.0, prom
                     top_p=top_p)
 
 if __name__ == "__main__":
-    run_benchmark(model_name="neon-1.02",
+    run_benchmark(model_name="bpe-3",
                   level_length=5000,
-                  prompt_cutoff=750,
+                  prompt_cutoff=500,
                   temperature=1,
                   boost_portals=False,
                   dynamic_temperature=True,
-                  avoid_problematic_tokens=True,
-                  top_p=.98)
+                  avoid_problematic_tokens=False,
+                  top_p=.75)
     """run_benchmark(model_name="setback@epoch=1",
                       prompt_cutoff=500,
                       temperature=2)"""
