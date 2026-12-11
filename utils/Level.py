@@ -120,7 +120,7 @@ class GMD_Level:
     def create_tokens(self):
         def get_x_increment(num):
             x_increments = []
-            x_intervals = [800, 400, 200, 150, 125, 100, 90, 80, 70, 60, 50, 40, 30, 20, 10, 5, 3, 2, 1]
+            x_intervals = [10, 1]
             # Sort largest-first so we greedily take the biggest chunk each time
             remaining = num
             for interval in x_intervals:
@@ -133,7 +133,7 @@ class GMD_Level:
 
         def get_y_increment(num):
             y_increments = []
-            y_intervals = [800, 400, 200, 150, 125, 100, 90, 80, 70, 60, 50, 40, 30, 20, 10, 5, 3, 2, 1]
+            y_intervals = [10, 1]
             remaining = num
             for interval in y_intervals:
                 while remaining >= interval:

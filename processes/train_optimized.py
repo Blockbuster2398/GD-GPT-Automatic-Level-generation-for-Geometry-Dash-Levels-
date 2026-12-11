@@ -43,8 +43,8 @@ if device.type == "cuda":
     torch.backends.cudnn.benchmark = True
 
 MODEL_ROOT = PROJECT_ROOT / "trained_models"
-TRAIN_SET_PATH = PROJECT_ROOT / "training_data" / "compiled_dataset@2026-12-08" / "train_bpe_150.txt"
-VALIDATION_SET_PATH = PROJECT_ROOT / "training_data" / "compiled_dataset@2026-11-23" / "validation_bpe_150.txt"
+TRAIN_SET_PATH = PROJECT_ROOT / "training_data" / "compiled_dataset@2026-12-09" / "train_bpe_200.txt"
+VALIDATION_SET_PATH = PROJECT_ROOT / "training_data" / "compiled_dataset@2026-12-09" / "validation_bpe_200.txt"
 
 save_all_epochs = False
 replace_better_models = False
@@ -56,19 +56,19 @@ if checkpoint_name:
 else:
     
     h_params = {
-            "D_MODEL": 240,
+            "D_MODEL": 400,
             "NUM_HEADS": 16,
             "NUM_LAYERS": 8,
-            "D_FF": 2000,
-            "MAX_SEQ_LENGTH": 500,
-            "DROPOUT": .15,
-            "BATCH_SIZE": 10,
-            "ACCUMULATION_STEPS": 10,
-            "STRIDE": 100,
+            "D_FF": 3200,
+            "MAX_SEQ_LENGTH": 400,
+            "DROPOUT": .1,
+            "BATCH_SIZE": 8,
+            "ACCUMULATION_STEPS": 4,
+            "STRIDE": 25,
             "EPOCHS": 500,
             "COMPLETED_EPOCHS": 0,
-            "LR": 0.0004,
-            "OBJECTS_OF_DATASET": 11716576, #2500000 
+            "LR": 0.0002,
+            "OBJECTS_OF_DATASET": 6060226, #2500000 
             "TRAINING_LOSS": None,
             "VALIDATION_LOSS": None,
             "LOSS_HISTORY": []
